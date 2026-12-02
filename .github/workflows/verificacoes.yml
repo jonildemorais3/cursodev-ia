@@ -2,6 +2,7 @@ name: Verificações de código
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
