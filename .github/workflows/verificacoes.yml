@@ -1,0 +1,33 @@
+name: Verificações de código
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eslint-e-prettier:
+    name: ESLint e Prettier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7.0.1
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+        env:
+          HUSKY: "0"
+
+      - name: Rodar o ESLint
+        run: npm run lint
+
+      - name: Verificar a formatação (Prettier)
+        run: npm run format:check
