@@ -31,3 +31,6 @@ jobs:
 
       - name: Verificar a formatação (Prettier)
         run: npm run format:check
+
+      - name: Rodar os testes (npm test)
+        run: npm test
