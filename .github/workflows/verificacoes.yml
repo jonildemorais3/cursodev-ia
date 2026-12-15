@@ -53,6 +53,20 @@ jobs:
   vitest:
     name: Vitest
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: cursodev
+          POSTGRES_PASSWORD: cursodev
+          POSTGRES_DB: cursodev_ia
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cursodev -d cursodev_ia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Baixar o código
         uses: actions/checkout@v7.0.1
