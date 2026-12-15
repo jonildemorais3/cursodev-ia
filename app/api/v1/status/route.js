@@ -13,13 +13,14 @@ export async function GET() {
          from pg_stat_activity
         where backend_type = 'client backend') as opened_connections
   `);
-  const { version, max_connections, opened_connections } = rows[0];
+  const { max_connections, opened_connections } = rows[0];
 
   return Response.json({
     updated_at: new Date().toISOString(),
     dependencies: {
       database: {
-        version,
+        // DEMO: versão errada de propósito, para reprovar o teste E2E.
+        version: "PostgreSQL 0.0 (errada de propósito)",
         max_connections,
         opened_connections,
       },
