@@ -22,6 +22,11 @@ projeto real: código, Git, GitHub e um framework web moderno.
 - Verificar cada alteração com os comandos de teste/build disponíveis
   no projeto antes de considerá-la concluída.
 
+## Testes
+
+- Toda rota precisa de um teste E2E em `tests/`, que acesse o servidor
+  real e o banco de dados de verdade, sem mocks nem stubs.
+
 ## Fontes de verdade
 
 Versões de dependências, scripts, estrutura de pastas e estado do

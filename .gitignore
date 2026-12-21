@@ -1,3 +1,6 @@
 node_modules/
 .next/
 out/
+
+# PostgreSQL local (binários e dados locais, não versionar)
+.pg/
