@@ -41,8 +41,11 @@ Antes de trabalhar, consulte sempre o próprio repositório:
 
 - Idioma do projeto e da comunicação: **português (pt-BR)**.
 - Registrar as alterações em commits claros e objetivos.
-- Publicar o trabalho pelo fluxo do repositório: branch de trabalho,
-  push para o GitHub e integração à `main` via Pull Request.
+- Seguir o **GitHub Flow**: sempre iniciar o trabalho a partir da
+  `main` atualizada, criar uma branch para a alteração, fazer push para
+  o GitHub e integrar à `main` via Pull Request.
+- Após o merge do Pull Request, atualizar a `main` local e apagar a
+  branch de trabalho local e a remota.
 
 ## Manutenção deste arquivo
 
