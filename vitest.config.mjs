@@ -6,5 +6,8 @@ export default defineConfig({
     include: ["tests/**/*.test.js"],
     testTimeout: 60_000,
     hookTimeout: 120_000,
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
