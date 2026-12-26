@@ -1,8 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startServer } from "./helpers.js";
 
 const PORT = 3100;
-const variavelNaoUsada = 123;
 
 let server;
 
@@ -27,14 +26,5 @@ describe("página inicial (servidor de produção)", () => {
     const response = await fetch(`${server.baseUrl}/endereco-que-nao-existe`);
 
     expect(response.status).toBe(404);
-  });
-
-  it("[DEMO] mock e expect que nunca executa", () => {
-    const mockado = vi.fn();
-    mockado();
-
-    if (Date.now() < 0) {
-      expect(mockado).toHaveBeenCalled();
-    }
   });
 });
